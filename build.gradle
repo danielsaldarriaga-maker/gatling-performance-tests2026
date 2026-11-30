@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'io.gatling.gradle' version '3.16.1'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+gatling {
+    // Las simulaciones se ejecutan con:
+    // ./gradlew gatlingRun --simulation com.pragma.perf.simulations.QuickPizzaSmokeSimulation
+    // La configuracion de ambiente entra por variables de entorno (ver config/EnvConfig.java).
+}
