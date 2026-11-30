@@ -32,3 +32,4 @@ Reporte HTML: `build/reports/gatling/<simulacion>-<timestamp>/index.html`.
 - Smoke verde antes de cualquier prueba de carga.
 - No ejecutar carga contra ambientes sin acuerdo previo. QuickPizza es un servicio publico de demo: mantener la carga baja.
 - Los SLAs de `config/Slas.java` son provisionales.
+- Las simulaciones solo se ejecutan desde el equipo local. El workflow de GitHub Actions unicamente compila el codigo.

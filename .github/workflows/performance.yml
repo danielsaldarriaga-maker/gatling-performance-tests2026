@@ -1,11 +1,16 @@
-name: Performance Smoke
+name: Compile Check
+
+# Las simulaciones NO se ejecutan en CI: QuickPizza solo se prueba desde el equipo local.
+# Este workflow solo valida que el codigo compile.
 
 on:
   workflow_dispatch:
   pull_request:
+  push:
+    branches: [main]
 
 jobs:
-  smoke:
+  compile:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,11 +19,5 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Gatling smoke
-        run: ./gradlew gatlingRun --simulation com.pragma.perf.simulations.QuickPizzaSmokeSimulation
-      - name: Publicar reporte
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gatling-report
-          path: build/reports/gatling
+      - name: Compilar simulaciones
+        run: ./gradlew compileGatlingJava
