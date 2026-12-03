@@ -1,13 +1,19 @@
 package com.pragma.perf.config;
 
 /**
- * SLAs de las simulaciones. Valores PROVISIONALES: deben acordarse con el negocio
- * antes de usarse como criterio de aceptacion.
+ * SLAs de las simulaciones (B5). Valores PROVISIONALES: deben acordarse con el negocio
+ * antes de usarse como criterio de aceptacion. Se pueden ajustar por ambiente con
+ * -Dperf.sla.p95Millis y -Dperf.sla.maxFailedPercent (ver EnvConfig).
  */
 public final class Slas {
 
     private Slas() {}
 
-    public static final int P95_MILLIS = 800;
-    public static final double MAX_FAILED_PERCENT = 1.0;
+    public static int p95Millis() {
+        return EnvConfig.slaP95Millis();
+    }
+
+    public static double maxFailedPercent() {
+        return EnvConfig.slaMaxFailedPercent();
+    }
 }

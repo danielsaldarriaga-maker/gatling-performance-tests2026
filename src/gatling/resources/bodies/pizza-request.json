@@ -1,0 +1,8 @@
+{
+  "maxCaloriesPerSlice": #{maxCalories},
+  "mustBeVegetarian": #{vegetarian},
+  "excludedIngredients": ["#{excludedIngredient}"],
+  "excludedTools": ["#{excludedTool}"],
+  "maxNumberOfToppings": #{maxToppings},
+  "minNumberOfToppings": #{minToppings}
+}

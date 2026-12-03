@@ -14,7 +14,9 @@ java {
 }
 
 gatling {
-    // Las simulaciones se ejecutan con:
-    // ./gradlew gatlingRun --simulation com.pragma.perf.simulations.QuickPizzaSmokeSimulation
-    // La configuracion de ambiente entra por variables de entorno (ver config/EnvConfig.java).
+    // B1: gatlingRun corre en una JVM aparte. Las propiedades -Dperf.* que se pasan a gradlew
+    // no llegan solas a esa JVM, asi que se reenvian aqui. Ver config/EnvConfig.java.
+    systemProperties = System.properties
+            .findAll { key, value -> key.toString().startsWith('perf.') }
+            .collectEntries { key, value -> [(key.toString()): value.toString()] }
 }

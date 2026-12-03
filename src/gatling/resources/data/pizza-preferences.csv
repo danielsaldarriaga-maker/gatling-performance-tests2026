@@ -1,0 +1,5 @@
+maxCalories,vegetarian,excludedIngredient,excludedTool,maxToppings,minToppings,stars
+500,false,pepperoni,knife,6,2,5
+700,true,pepperoni,knife,5,2,4
+1000,false,anchovies,scissors,8,3,3
+600,false,pepperoni,knife,6,2,5
